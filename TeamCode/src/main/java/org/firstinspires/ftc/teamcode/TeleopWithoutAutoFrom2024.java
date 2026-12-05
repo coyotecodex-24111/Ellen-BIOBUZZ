@@ -99,12 +99,13 @@ public class TeleopWithoutAutoFrom2024 extends OpMode {
 
     @Override
     public void loop() {
-       /* robot.calculateFlywheelSpeed();
+       robot.calculateFlywheelSpeed();
         if (gamepad2.dpadUpWasPressed()) {
             robot.adjustVelocity(true);
         } else if (gamepad2.dpadDownWasPressed()) {
             robot.adjustVelocity(false);
         }
+        /*
         if (gamepad2.b) {
             robot.setTargetVelocity(0);
         }
