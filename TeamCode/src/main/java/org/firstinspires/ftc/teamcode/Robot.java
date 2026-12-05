@@ -21,7 +21,7 @@ public class Robot {
     public DcMotor leftBackDrive = null;
     public DcMotor rightFrontDrive = null;
     public DcMotor rightBackDrive = null;
-    public DcMotorEx flywheel = null;
+    public DcMotor flywheel = null;
     public DcMotor intake = null;
     public CRServo windmill = null;
     public CRServo leftFeed = null;
@@ -64,6 +64,13 @@ public class Robot {
         leftBackDrive.setDirection(DcMotor.Direction.REVERSE);
         rightFrontDrive.setDirection(DcMotor.Direction.FORWARD);
         rightBackDrive.setDirection(DcMotor.Direction.REVERSE);
+
+        intake = hardwareMap.get(DcMotor.class, "intake");
+        flywheel = hardwareMap.get(DcMotor.class, "flywheel");
+
+        windmill = hardwareMap.get(CRServo.class, "windmill");
+        leftFeed = hardwareMap.get(CRServo.class, "left_feed");
+        rightFeed= hardwareMap.get(CRServo.class, "right_feed");
 
 
         double F = 11.5; // Feedforward gain to counteract constant forces like friction.
@@ -151,7 +158,7 @@ public class Robot {
         return rpm;
     }
     public void calculateFlywheelSpeed() {
-        double currentRPM = calculateRPM(flywheel, 28);
+        //double currentRPM = calculateRPM(flywheel, 28);
         //telemetry.addData("Motor RPM", "%.2f", currentRPM);
         //telemetry.update();
     }
