@@ -22,8 +22,6 @@ public class Robot {
     public DcMotor rightFrontDrive = null;
     public DcMotor rightBackDrive = null;
     public DcMotor flywheel = null;
-    public DcMotor intake = null;
-    public CRServo windmill = null;
     public CRServo leftFeed = null;
     public CRServo rightFeed = null;
 
@@ -65,12 +63,6 @@ public class Robot {
         rightFrontDrive.setDirection(DcMotor.Direction.FORWARD);
         rightBackDrive.setDirection(DcMotor.Direction.REVERSE);
 
-        intake = hardwareMap.get(DcMotor.class, "intake");
-        flywheel = hardwareMap.get(DcMotor.class, "flywheel");
-
-        windmill = hardwareMap.get(CRServo.class, "windmill");
-        leftFeed = hardwareMap.get(CRServo.class, "left_feed");
-        rightFeed= hardwareMap.get(CRServo.class, "right_feed");
 
 
 
