@@ -21,7 +21,7 @@ public class Robot {
     public DcMotor leftBackDrive = null;
     public DcMotor rightFrontDrive = null;
     public DcMotor rightBackDrive = null;
-    public DcMotor flywheel = null;
+    public DcMotorEx flywheel = null;
     public DcMotor intake = null;
     public CRServo windmill = null;
     public CRServo leftFeed = null;
@@ -66,7 +66,10 @@ public class Robot {
         rightBackDrive.setDirection(DcMotor.Direction.REVERSE);
 
         intake = hardwareMap.get(DcMotor.class, "intake");
-        flywheel = hardwareMap.get(DcMotor.class, "flywheel");
+
+        flywheel = hardwareMap.get(DcMotorEx.class, "flywheel");
+        flywheel.setDirection(DcMotor.Direction.FORWARD);
+        flywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
         windmill = hardwareMap.get(CRServo.class, "windmill");
         leftFeed = hardwareMap.get(CRServo.class, "left_feed");
@@ -162,10 +165,10 @@ public class Robot {
         //telemetry.addData("Motor RPM", "%.2f", currentRPM);
         //telemetry.update();
     }
-    /*public void setTargetVelocity(double targetVelocity) {
+    public void setTargetVelocity(double targetVelocity) {
         curTargetVelocity = targetVelocity;
         flywheel.setVelocity(targetVelocity);
-        telemetry.addData("Target Velocity ", "%.2f", targetVelocity);
+        telemetry.addData("Set Target Velocity! ", "%.2f", targetVelocity);
     }
     public void adjustVelocity(boolean increaseVelocity){
         if(increaseVelocity){
@@ -174,6 +177,6 @@ public class Robot {
             curTargetVelocity -= VELOCITY_STEP;
         }
         setTargetVelocity(curTargetVelocity);
-    }*/
+    }
 
 }
