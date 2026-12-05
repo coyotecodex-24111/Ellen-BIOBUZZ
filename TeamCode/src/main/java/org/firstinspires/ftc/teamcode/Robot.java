@@ -22,8 +22,8 @@ public class Robot {
     public DcMotor rightFrontDrive = null;
     public DcMotor rightBackDrive = null;
     public DcMotorEx flywheel = null;
-    public DcMotor lift = null;
-
+    public DcMotor intake = null;
+    public CRServo windmill = null;
     public CRServo leftFeed = null;
     public CRServo rightFeed = null;
 
@@ -136,13 +136,13 @@ public class Robot {
             liftPower = -liftPower;
         }
         telemetry.addData("Lift power", "to %4.2f", liftPower);
-        lift.setPower(liftPower);
+        //lift.setPower(liftPower);
     }
 
     public void liftOff(){
         double liftPower = 0;
         telemetry.addData("Lift power", "to %4.2f", liftPower);
-        lift.setPower(liftPower);
+       // lift.setPower(liftPower);
     }
     private double calculateRPM(DcMotorEx motor, double TICKS_PER_REV) {
         double ticksPerSecond = motor.getVelocity(); // Get velocity from the motor controller
