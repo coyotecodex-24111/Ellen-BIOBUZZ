@@ -28,7 +28,7 @@ public class Robot {
     public CRServo rightFeed = null;
 
     // some double launch at 400
-    public final int DEFAULT_FEED_DURATION = 370;
+    public final int DEFAULT_FEED_DURATION = 289;
     //The ball delays in the beginning so this is so it could run as similar to the rest
     public final int FIRST_LAUNCH_DURATION = DEFAULT_FEED_DURATION + 200;
     private final HardwareMap hardwareMap;
@@ -66,6 +66,7 @@ public class Robot {
         rightBackDrive.setDirection(DcMotor.Direction.REVERSE);
 
         intake = hardwareMap.get(DcMotor.class, "intake");
+        intake.setDirection(DcMotorSimple.Direction.FORWARD);
 
         flywheel = hardwareMap.get(DcMotorEx.class, "flywheel");
         flywheel.setDirection(DcMotor.Direction.FORWARD);
@@ -130,15 +131,15 @@ public class Robot {
         //leftFrontDrive.setTargetPosition((int) (leftFrontDrive.getCurrentPosition() ))
     }
     public void launchBall(int duration) {
-        leftFeed.setPower(-servoFeedSpeed);
-        rightFeed.setPower(servoFeedSpeed);
+        windmill.setPower(servoFeedSpeed);
+        //rightFeed.setPower(servoFeedSpeed);
         try {
             sleep(duration);
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
-        leftFeed.setPower(0);
-        rightFeed.setPower(0);
+        windmill.setPower(0);
+        //rightFeed.setPower(0);
     }
     public void liftOn(boolean Up){
         double liftPower = DEFAULT_LIFT_POWER;

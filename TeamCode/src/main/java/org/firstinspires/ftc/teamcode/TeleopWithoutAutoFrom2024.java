@@ -112,9 +112,11 @@ public class TeleopWithoutAutoFrom2024 extends OpMode {
         if (gamepad2.x) {
             robot.setTargetVelocity(robot.DEFAULT_LONG_VELOCITY);
         }
+        */
         if (gamepad2.aWasPressed()) {
             robot.launchBall(robot.DEFAULT_FEED_DURATION);
         }
+        /*
         if (gamepad2.left_bumper) {
             robot.setTargetVelocity(robot.DEFAULT_SHORT_VELOCITY);
         } else if (gamepad2.left_trigger > TRIGGER_THRESHOLD) {
