@@ -43,9 +43,9 @@ public class Robot {
 
     double DEFAULT_LIFT_POWER = 0.5;
 
-    final double DEFAULT_LONG_VELOCITY = 1780;
+    final double DEFAULT_WALL_VELOCITY = 1100;
     final double DEFAULT_SHORT_VELOCITY = 1680;
-    final double DEFAULT_WALL_VELOCITY = 2010;
+    //final double DEFAULT_WALL_VELOCITY = 2010;
     final double VELOCITY_STEP = 10;
 
     double curTargetVelocity;
