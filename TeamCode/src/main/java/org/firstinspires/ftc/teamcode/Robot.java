@@ -22,7 +22,7 @@ public class Robot {
     public DcMotor rightFrontDrive = null;
     public DcMotor rightBackDrive = null;
     public DcMotorEx flywheel = null;
-    public DcMotor intake = null;
+    public DcMotorEx intake = null;
     public CRServo windmill = null;
     public CRServo leftFeed = null;
     public CRServo rightFeed = null;
@@ -49,6 +49,7 @@ public class Robot {
     final double VELOCITY_STEP = 10;
 
     double curTargetVelocity;
+    double curIntakeVelocity;
 
     public Robot(HardwareMap hardwareMap, Telemetry telemetry) {
         this.hardwareMap = hardwareMap;
@@ -65,12 +66,15 @@ public class Robot {
         rightFrontDrive.setDirection(DcMotor.Direction.FORWARD);
         rightBackDrive.setDirection(DcMotor.Direction.REVERSE);
 
-        intake = hardwareMap.get(DcMotor.class, "intake");
+        intake = hardwareMap.get(DcMotorEx.class, "intake");
         intake.setDirection(DcMotorSimple.Direction.FORWARD);
+        intake.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
 
         flywheel = hardwareMap.get(DcMotorEx.class, "flywheel");
         flywheel.setDirection(DcMotor.Direction.FORWARD);
         flywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
 
         windmill = hardwareMap.get(CRServo.class, "windmill");
         leftFeed = hardwareMap.get(CRServo.class, "left_feed");
@@ -178,6 +182,11 @@ public class Robot {
             curTargetVelocity -= VELOCITY_STEP;
         }
         setTargetVelocity(curTargetVelocity);
+    }
+    public void setIntakeVelocity(double targetVelocity) {
+        curIntakeVelocity= targetVelocity;
+        intake.setVelocity(targetVelocity);
+        telemetry.addData("Set Target Intake Velocity! ", "%.2f", targetVelocity);
     }
 
 }

@@ -90,6 +90,7 @@ public class TeleopWithoutAutoFrom2024 extends OpMode {
     @Override
     public void start() {
         robot.setTargetVelocity(robot.DEFAULT_LONG_VELOCITY);
+        robot.setIntakeVelocity(robot.DEFAULT_SHORT_VELOCITY);
         telemetry.addData("Status (Version: " + VERSION + ")", "Run Time: " + runtime);
         telemetry.addData("Status", "Started for TeleOp (START)");
         telemetry.update();
