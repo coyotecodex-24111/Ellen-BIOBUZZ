@@ -9,6 +9,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
+import com.gobilda.pinpoint.GoBildaPinpointDriver;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 
@@ -24,6 +25,7 @@ public class Robot {
     public DcMotor flywheel = null;
     public CRServo leftFeed = null;
     public CRServo rightFeed = null;
+    public GoBildaPinpointDriver pinpoint = null;
 
     // some double launch at 400
     public final int DEFAULT_FEED_DURATION = 370;
@@ -58,6 +60,10 @@ public class Robot {
         leftBackDrive = hardwareMap.get(DcMotor.class, "left_back_drive");
         rightFrontDrive = hardwareMap.get(DcMotor.class, "right_front_drive");
         rightBackDrive = hardwareMap.get(DcMotor.class, "right_back_drive");
+
+        pinpoint = hardwareMap.get(GoBildaPinpointDriver.class, "pinpoint");
+        pinpoint.initialize();
+
         leftFrontDrive.setDirection(DcMotor.Direction.FORWARD);
         leftBackDrive.setDirection(DcMotor.Direction.REVERSE);
         rightFrontDrive.setDirection(DcMotor.Direction.FORWARD);
@@ -70,11 +76,11 @@ public class Robot {
         double P = 388;
         PIDFCoefficients pidfCoefficients = new PIDFCoefficients(P, 0, 0, F);
         // Apply the new coefficients to the motor in every loop iteration.
-        //flywheel.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
 
 
         telemetry.addLine("Status: Initialized");
         telemetry.update();
+
     }
 
     public void stopAllDriveMotors() {

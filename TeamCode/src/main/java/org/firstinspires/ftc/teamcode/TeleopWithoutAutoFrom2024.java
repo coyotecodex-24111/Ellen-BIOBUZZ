@@ -38,6 +38,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 // import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+
 // import org.firstinspires.ftc.robotcore.external.Telemetry;
 
 // Linear Opmode is for sequential code like in Autonomous operation
@@ -99,30 +100,7 @@ public class TeleopWithoutAutoFrom2024 extends OpMode {
 
     @Override
     public void loop() {
-       /* robot.calculateFlywheelSpeed();
-        if (gamepad2.dpadUpWasPressed()) {
-            robot.adjustVelocity(true);
-        } else if (gamepad2.dpadDownWasPressed()) {
-            robot.adjustVelocity(false);
-        }
-        if (gamepad2.b) {
-            robot.setTargetVelocity(0);
-        }
-        if (gamepad2.x) {
-            robot.setTargetVelocity(robot.DEFAULT_LONG_VELOCITY);
-        }
-        if (gamepad2.aWasPressed()) {
-            robot.launchBall(robot.DEFAULT_FEED_DURATION);
-        }
-        if (gamepad2.left_bumper) {
-            robot.setTargetVelocity(robot.DEFAULT_SHORT_VELOCITY);
-        } else if (gamepad2.left_trigger > TRIGGER_THRESHOLD) {
-            robot.setTargetVelocity(robot.DEFAULT_LONG_VELOCITY);
-        }
-        if(gamepad2.right_trigger > TRIGGER_THRESHOLD)
-            robot.setTargetVelocity(robot.DEFAULT_WALL_VELOCITY);
 
-        */
 
         // Speed control with dpad. Like a knob where the top is highest.
         if (gamepad1.dpad_up) {
@@ -138,15 +116,7 @@ public class TeleopWithoutAutoFrom2024 extends OpMode {
             driveSpeed = 0.5;
             turnSpeed = 0.6;
         }
-        /*if (gamepad1.left_bumper){
-            robot.liftOn(true );
-        } else if(gamepad1.left_trigger > TRIGGER_THRESHOLD){
-            robot.liftOn(false);
-        } else {
-            robot.liftOff();
-        }
 
-         */
 
         // POV Mode uses left joystick to go forward & strafe, and right joystick to rotate.
         double axial = -gamepad1.left_stick_y;  // Note: pushing stick forward gives negative value
@@ -172,6 +142,11 @@ public class TeleopWithoutAutoFrom2024 extends OpMode {
             leftBackPower /= max;
             rightBackPower /= max;
         }
+        robot.pinpoint.update();
+
+        double posX = robot.pinpoint.getPosX() +10;
+        double posY = robot.pinpoint.getPosY();
+        double heading = robot.pinpoint.getHeading();
 
         // Uncomment the following code to test your motor directions.
         // Each button should make the corresponding motor run FORWARD.
@@ -199,13 +174,21 @@ public class TeleopWithoutAutoFrom2024 extends OpMode {
         //double error = robot.curTargetVelocity - curVelocity;
         // Show the elapsed game time and wheel power.
         telemetry.addData("Status (Version: " + VERSION + ")", "Run Time: " + runtime);
-        telemetry.addData("Front left/Right", "%4.2f, %4.2f", leftFrontPower, rightFrontPower);
-        telemetry.addData("Back  left/Right", "%4.2f, %4.2f", leftBackPower, rightBackPower);
+        //telemetry.addData("Front left/Right", "%4.2f, %4.2f", leftFrontPower, rightFrontPower);
+        //telemetry.addData("Back  left/Right", "%4.2f, %4.2f", leftBackPower, rightBackPower);
         telemetry.addData("Target Velocity ", "%.2f", robot.curTargetVelocity);
-        //telemetry.addData("Current Velocity", "%.2f", curVelocity);
-        //telemetry.addData("Error","%.2f", error);
-        //telemetry.addData("Error", "%.2f", error);
+        telemetry.addData("X (mm)", posX);
+        telemetry.addData("Y (mm)", posY);
+        telemetry.addData("Heading (deg)", heading);
         telemetry.update();
+
+        try {
+            sleep(20);   // or this.sleep(20);
+        } catch (InterruptedException e) {
+            // Handle the interruption
+            telemetry.addData("Sleep Interrupted", e.getMessage());
+            telemetry.update();
+        }
     }
 
 
